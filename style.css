@@ -1,0 +1,371 @@
+/* Variables & Reset */
+:root {
+    --bg-color: #050505;
+    --text-color: #ffffff;
+    --text-secondary: #a0a0a0;
+    
+    /* Neon Glass Palette */
+    --accent-purple: #7b2cbf;
+    --accent-pink: #f72585;
+    --accent-blue: #4cc9f0;
+    
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: blur(16px);
+    
+    --font-heading: 'Syne', sans-serif; /* Artistic, bold font */
+    --font-body: 'Manrope', sans-serif; /* Clean, modern font */
+    
+    --gap-size: 2rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background FX - Floating Orbs */
+.background-fx {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.6;
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--accent-purple);
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-pink);
+    bottom: -50px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-blue);
+    top: 40%;
+    left: 40%;
+    filter: blur(120px);
+    opacity: 0.4;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(50px, 50px) scale(1.1); }
+    100% { transform: translate(-30px, 80px) scale(0.9); }
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Typography Helpers */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #fff 0%, var(--accent-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.thin-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    color: var(--text-secondary);
+    font-size: 0.8em;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.subtitle {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    color: var(--accent-pink);
+    font-weight: 600;
+}
+
+.hero-section h1 {
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    line-height: 0.95;
+    margin-bottom: 2.5rem;
+    letter-spacing: -2px;
+}
+
+.hero-desc {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    color: #ddd;
+    font-weight: 300;
+    opacity: 0.8;
+}
+
+/* About Section & Glass Panels */
+.about-section {
+    padding: 10rem 0;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    padding: 4rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.about-text {
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    line-height: 1.3;
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+/* General Layouts */
+.work-section {
+    padding: 8rem 0;
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+
+.section-desc {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    margin-bottom: 5rem;
+    max-width: 700px;
+    border-left: 3px solid var(--accent-blue);
+    padding-left: 1.5rem;
+}
+
+.top-margin {
+    margin-top: var(--gap-size);
+}
+
+/* Grid Systems */
+.grid-layout {
+    display: grid;
+    gap: var(--gap-size);
+}
+
+.two-col { grid-template-columns: repeat(2, 1fr); }
+.three-col { grid-template-columns: repeat(3, 1fr); }
+.mix-grid { grid-template-columns: repeat(2, 1fr); }
+
+/* Responsive Grids */
+@media (max-width: 900px) {
+    .three-col, .mix-grid { grid-template-columns: repeat(2, 1fr); }
+    .glass-panel { padding: 2rem; }
+}
+
+@media (max-width: 600px) {
+    .two-col, .three-col, .mix-grid { grid-template-columns: 1fr; }
+}
+
+/* Glass Cards & Hover Effects */
+.card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    aspect-ratio: 4/5;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    /* No blur on images usually, but we apply style to wrapper */
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(123, 44, 191, 0.2); /* Purple glow */
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.big-card { aspect-ratio: 16/9; }
+
+.full-width-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 21/9;
+    overflow: hidden;
+    border-radius: 12px;
+    margin-top: 2rem;
+    border: 1px solid var(--glass-border);
+}
+
+.card img, .full-width-card img, .masonry-item img {
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 0.85;
+}
+
+.card:hover img, .full-width-card:hover img {
+    transform: scale(1.08);
+    opacity: 1;
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.95), transparent 70%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.card:hover .card-overlay, .full-width-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.card-overlay h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    transform: translateY(20px);
+    transition: transform 0.4s ease 0.1s;
+}
+
+.card-overlay p {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-blue);
+    transform: translateY(20px);
+    transition: transform 0.4s ease 0.2s;
+}
+
+.card:hover h3, .card:hover p {
+    transform: translateY(0);
+}
+
+/* Masonry for Posters */
+.masonry-grid {
+    column-count: 3;
+    column-gap: var(--gap-size);
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: var(--gap-size);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+
+@media (max-width: 768px) {
+    .masonry-grid { column-count: 2; }
+}
+
+/* Footer */
+footer {
+    padding: 6rem 0;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+    background: linear-gradient(to top, #000, transparent);
+}
+
+.footer-content h2 {
+    font-size: 3rem;
+    margin: 1rem 0;
+    background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.copyright {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 2rem;
+}
+
+/* Scroll Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: all 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
